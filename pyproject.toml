@@ -1,0 +1,31 @@
+[project]
+name = "digital-utility-hub"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+pdf = ["pypdfium2>=5,<6", "pillow>=12,<14"]
+paddle = ["digital-utility-hub[pdf]", "paddleocr==3.4.0", "paddlepaddle==3.3.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+markers = ["provider: opt-in real OCR engine tests", "paddle: requires local PP-OCRv5 models"]
+addopts = "-m 'not provider and not paddle'"
+
+[project.scripts]
+duh = "duh_cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["uv_build==0.13.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["duh_contracts", "duh_runtime", "duh_tools", "duh_cli", "duh_workflows"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+

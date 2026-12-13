@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "blocks": [
+    {"kind": "heading", "id": "h1", "text": "Field notes"},
+    {"kind": "paragraph", "id": "p1", "text": "Łódź — 你好"},
+    {"kind": "heading", "id": "h2", "level": 2, "text": "Summary"}
+  ]
+}
